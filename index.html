@@ -2,283 +2,168 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Libreta de Bosquejos | Versión Final</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Libreta de Bosquejos · PAW</title>
 
 <style>
-/* --- 1. Variables Ajustadas (Colores Solicitados) --- */
-:root {
-    /* Colores base */
-    --ink: #2c2c2c;           /* Gris muy oscuro para texto (más suave que negro puro) */
-    --paper: #fdfbf7;         /* Blanco papel */
-    --bg-app: #eceff4;        /* Fondo escritorio */
-    
-    /* Paleta Solicitada */
-    --color-brown: #8d6e63;   /* Marrón claro/café para títulos */
-    --color-olive: #558b2f;   /* Verde oliva para Buena Noticia */
-    --color-red: #c62828;     /* Rojo para versículos */
-    --color-orange: #e65100;  /* Naranja para puntos */
-    
-    /* UI System */
-    --glass: rgba(255, 255, 255, 0.85);
-    --border-ui: rgba(0,0,0,0.06);
-    
-    /* Tipografía */
-    --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    --font-heading: "Georgia", "Times New Roman", Times, serif;
+:root{
+--marron:#5a3e2b;
+--naranja:#c35400;
+--rojo:#b30000;
+--oliva:#6b8e23;
+
+--stroke:rgba(0,0,0,0.08);
+--shadow:0 14px 40px rgba(0,0,0,0.08);
+--shadow2:0 6px 18px rgba(0,0,0,0.06);
+--text:#161616;
+--muted:#6b7280;
 }
 
-/* --- 2. Reset y Layout de Scroll --- */
-* { box-sizing: border-box; outline: none; -webkit-tap-highlight-color: transparent; }
+*{ box-sizing:border-box; }
 
-body {
-    margin: 0;
-    background-color: var(--bg-app);
-    /* Textura de ruido premium */
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
-    background-attachment: fixed; /* El fondo se queda fijo al hacer scroll */
-    color: var(--ink);
-    font-family: var(--font-body);
-    height: 100vh;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden; /* El scroll lo maneja main */
+body{
+margin:0;
+font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif;
+background:linear-gradient(180deg,#f7f8fb 0%,#f3f4f6 70%,#f2f2f2 100%);
+color:var(--text);
+display:flex;
+flex-direction:column;
+height:100vh;
 }
 
-/* --- 3. Header --- */
-header {
-    height: 60px;
-    background: var(--glass);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border-bottom: 1px solid var(--border-ui);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 20px;
-    z-index: 100;
-    flex-shrink: 0;
+header{
+position:sticky;
+top:0;
+z-index:10;
+backdrop-filter:saturate(180%) blur(16px);
+background:rgba(255,255,255,0.78);
+border-bottom:1px solid var(--stroke);
+padding:12px 14px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+gap:12px;
 }
 
-.brand {
-    font-family: var(--font-heading);
-    font-weight: 700;
-    font-size: 1rem;
-    color: var(--ink);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-.brand span { color: var(--color-olive); }
+.toolbar{ display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
 
-/* Toolbar */
-.toolbar-wrap {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    overflow-x: auto;
-    scrollbar-width: none;
-    padding: 0 10px;
-}
-.toolbar-wrap::-webkit-scrollbar { display: none; }
-
-.tool-group {
-    display: flex;
-    align-items: center;
-    background: rgba(255,255,255,0.5);
-    border: 1px solid var(--border-ui);
-    border-radius: 6px;
-    padding: 2px;
-}
-.gap { width: 8px; flex-shrink: 0; }
-
-.btn-icon {
-    width: 32px;
-    height: 32px;
-    border: none;
-    background: transparent;
-    border-radius: 4px;
-    color: #666;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-.btn-icon svg { width: 16px; height: 16px; }
-.btn-icon:hover { background: rgba(0,0,0,0.05); color: #000; }
-
-.btn-label {
-    height: 32px;
-    padding: 0 10px;
-    border: none;
-    background: transparent;
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: #666;
-    border-radius: 4px;
-    cursor: pointer;
-}
-.btn-label:hover { background: rgba(0,0,0,0.05); }
-
-.btn-magic {
-    background: var(--ink);
-    color: #fff;
-    padding: 0 12px;
-    height: 32px;
-    border-radius: 4px;
-    border: none;
-    font-size: 0.8rem;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 6px;
+.group{
+display:flex;
+gap:6px;
+padding:6px;
+border:1px solid var(--stroke);
+background:rgba(255,255,255,0.75);
+border-radius:14px;
+box-shadow:var(--shadow2);
+align-items:center;
 }
 
-.timer-pill {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    background: white;
-    padding: 4px 8px;
-    border-radius: 16px;
-    border: 1px solid var(--border-ui);
-    font-family: monospace;
-    font-size: 0.85rem;
-    color: var(--ink);
+.btn{
+border:none;
+border-radius:12px;
+padding:8px 10px;
+background:rgba(0,0,0,0.06);
+cursor:pointer;
+font-size:0.9rem;
+color:var(--text);
+transition:transform .06s ease, background .12s ease;
 }
 
-/* --- 4. Área Principal (Scroll Infinito) --- */
-main {
-    flex: 1; /* Ocupa todo el espacio disponible */
-    overflow-y: auto; /* Permite scroll dentro de esta área */
-    padding: 40px 16px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+.btn:hover{ background:rgba(0,0,0,0.10); }
+.btn:active{ transform:scale(0.98); }
+
+.btnPrimary{
+background:rgba(107,142,35,0.18);
+color:var(--oliva);
+font-weight:800;
+}
+.btnPrimary:hover{ background:rgba(107,142,35,0.24); }
+
+.btnDanger{
+background:rgba(179,0,0,0.12);
+color:var(--rojo);
+font-weight:800;
+}
+.btnDanger:hover{ background:rgba(179,0,0,0.18); }
+
+.timer{
+display:flex;
+align-items:center;
+gap:8px;
+background:rgba(255,255,255,0.85);
+padding:10px 14px;
+border-radius:20px;
+border:1px solid var(--stroke);
+box-shadow:var(--shadow2);
 }
 
-.paper {
-    background: var(--paper);
-    width: 100%;
-    max-width: 740px;
-    min-height: 100%; /* Asegura que llene la pantalla mínimamente */
-    /* El padding-bottom es crucial para que el último texto no toque el borde */
-    padding: 60px 50px 100px 50px; 
-    box-shadow: 0 4px 20px rgba(0,0,0,0.08), 0 0 0 1px rgba(0,0,0,0.02);
-    border-radius: 2px;
-    /* Importante: el papel crecerá con el contenido */
-    display: block; 
+#timer{
+font-size:1.85rem;
+font-weight:900;
+min-width:108px;
+text-align:center;
+font-variant-numeric:tabular-nums;
+letter-spacing:1px;
+color:#111;
 }
 
-#editor {
-    font-size: 1.05rem;
-    line-height: 1.45; /* Interlineado ajustado y pro */
-    color: var(--ink);
-    min-height: 100px;
-    outline: none;
-}
-#editor:empty:before {
-    content: "Escribe o pega tu bosquejo aquí...";
-    color: #ccc;
-    font-family: var(--font-heading);
-    font-style: italic;
-}
-#editor div { margin: 0.3em 0; }
-#editor p { margin: 0.5em 0; }
-
-/* --- 5. Estilos de Contenido (Tus Colores) --- */
-.titulo {
-    font-family: var(--font-heading);
-    font-size: 2em;
-    font-weight: 700;
-    color: var(--color-brown); /* Marrón Claro Solicitado */
-    margin: 0 0 0.6em 0 !important;
-    text-align: center;
-    line-height: 1.2;
-    letter-spacing: -0.5px;
+.editorWrap{
+flex:1;
+overflow:auto;
+padding:14px;
 }
 
-.buena-noticia {
-    font-family: var(--font-body);
-    font-size: 0.8em;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    font-weight: 800;
-    color: var(--color-olive); /* Verde Oliva Solicitado */
-    margin: 1.8em 0 0.8em 0 !important;
-    border-bottom: 2px solid var(--color-olive);
-    padding-bottom: 6px;
-    display: inline-block;
+.card{
+background:white;
+max-width:1000px;
+margin:10px auto 16px auto;
+border-radius:18px;
+border:1px solid var(--stroke);
+box-shadow:var(--shadow);
 }
 
-.punto {
-    font-size: 1.1em;
-    font-weight: 700;
-    color: var(--color-orange);
-    margin-top: 1.5em !important;
-    margin-bottom: 0.4em !important;
-    display: block;
+#editor{
+padding:48px 46px;
+min-height:620px;
+outline:none;
+line-height:1.8;
+font-size:clamp(16px,1.2vw,21px);
 }
 
-.versiculo {
-    font-family: var(--font-heading);
-    font-size: 1.05em;
-    color: var(--color-red);
-    font-style: italic;
-    margin: 1.2em 0 !important;
-    border-left: 3px solid var(--color-red);
-    padding-left: 14px;
-    line-height: 1.5;
+#editor div{ margin:6px 0; }
+#editor ul, #editor ol{ margin:10px 0 10px 28px; padding:0; }
+#editor li{ margin:6px 0; }
+
+/* Estilos del bosquejo */
+.buena-noticia{ color:var(--oliva); font-weight:900; font-size:1.3em; margin:10px 0 6px 0; }
+.titulo{ color:var(--marron); font-weight:900; font-size:1.85em; letter-spacing:0.2px; margin:8px 0 12px 0; }
+.punto{ color:var(--naranja); font-weight:900; margin-top:16px; }
+.versiculo{ color:var(--rojo); }
+.cita{ color:#000; font-weight:900; }
+.recuadro{
+border-left:6px solid var(--naranja);
+background:#fff6ec;
+padding:12px 14px;
+margin:12px 0;
+border-radius:12px;
 }
 
-.cita {
-    font-weight: 600;
-    color: #555;
-    font-size: 0.9em;
-    margin-bottom: 0.4em;
+hr.soft{
+border:none;
+height:1px;
+background:rgba(0,0,0,0.08);
+margin:14px 0;
 }
 
-.recuadro {
-    background: #fff8e1;
-    border: 1px solid rgba(230, 81, 0, 0.1);
-    border-left: 4px solid var(--color-orange);
-    padding: 14px 18px;
-    margin: 1.2em 0 !important;
-    border-radius: 4px;
-    font-size: 0.95em;
-}
-
-hr.soft {
-    border: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(0,0,0,0.1), transparent);
-    margin: 2em 0;
-}
-
-/* --- 6. Toast --- */
-.toast {
-    position: fixed;
-    bottom: 20px;
-    left: 50%;
-    transform: translateX(-50%) translateY(10px);
-    background: #333;
-    color: white;
-    padding: 8px 16px;
-    border-radius: 4px;
-    font-size: 0.8rem;
-    opacity: 0;
-    visibility: hidden;
-    transition: 0.2s;
-    z-index: 200;
-}
-.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); visibility: visible; }
-
-@media (max-width: 600px) {
-    .paper { padding: 40px 20px 60px 20px; }
-    .btn-label { display: none; } /* Ocultar etiquetas en móvil muy pequeño, solo iconos */
-    header { padding: 0 10px; }
+footer{
+text-align:center;
+padding:10px 14px;
+font-size:0.85rem;
+color:var(--muted);
+border-top:1px solid var(--stroke);
+background:rgba(255,255,255,0.72);
+backdrop-filter:blur(10px);
 }
 </style>
 </head>
@@ -286,172 +171,292 @@ hr.soft {
 <body>
 
 <header>
-    <div class="brand">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
-        Libreta <span>Pro</span>
-    </div>
+<div class="toolbar">
 
-    <div class="toolbar-wrap">
-        <div class="tool-group">
-            <button class="btn-icon" onclick="cmd('bold')" title="Negrita"><b>B</b></button>
-            <button class="btn-icon" onclick="cmd('italic')" title="Cursiva"><i>I</i></button>
-        </div>
-        
-        <div class="gap"></div>
+<div class="group" aria-label="Formato">
+<button class="btn" onclick="cmd('bold')">Negrita</button>
+<button class="btn" onclick="cmd('underline')">Subrayar</button>
+<button class="btn" onclick="cmd('insertUnorderedList')">Viñetas</button>
+<button class="btn" onclick="cmd('insertOrderedList')">Numeración</button>
+</div>
 
-        <div class="tool-group">
-            <button class="btn-label" onclick="wrapClass('titulo')">Título</button>
-            <button class="btn-label" onclick="wrapClass('punto')">Punto</button>
-            <button class="btn-label" onclick="wrapClass('versiculo')">Versículo</button>
-            <button class="btn-label" onclick="wrapClass('recuadro')">Recuadro</button>
-            <button class="btn-label" onclick="wrapClass('buena-noticia')">Noticia</button>
-        </div>
+<div class="group" aria-label="Estilos">
+<button class="btn" onclick="wrapClass('titulo')">Título</button>
+<button class="btn" onclick="wrapClass('punto')">Punto</button>
+<button class="btn" onclick="wrapClass('versiculo')">Versículo</button>
+<button class="btn" onclick="wrapClass('cita')">Cita</button>
+<button class="btn" onclick="wrapClass('recuadro')">Recuadro</button>
+<button class="btn" onclick="wrapClass('buena-noticia')">Buena Noticia</button>
+<button class="btn" onclick="unwrapClass('recuadro')">Quitar Recuadro</button>
+</div>
 
-        <div class="gap"></div>
+<div class="group" aria-label="Acciones">
+<button class="btn btnPrimary" onclick="autoFormat()">Formatear</button>
+<button class="btn" onclick="manualSave()">Guardar</button>
+<button class="btn btnDanger" onclick="clearAll()">Borrar</button>
+</div>
 
-        <div class="tool-group">
-            <button class="btn-icon" onclick="cmd('insertUnorderedList')" title="Lista">•</button>
-        </div>
+</div>
 
-        <button class="btn-magic" onclick="autoFormat()">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
-            Formatear
-        </button>
-    </div>
-
-    <div class="timer-pill">
-        <span id="timer">00:00</span>
-        <button class="btn-icon" style="width:24px;" onclick="timerToggle()" id="timer-btn">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-        </button>
-        <button class="btn-icon" style="color:#d32f2f;" onclick="confirmClear()">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
-        </button>
-    </div>
+<div class="timer">
+<span id="timer">00:00</span>
+<button class="btn" onclick="timerStart()">Start</button>
+<button class="btn" onclick="timerPause()">Pause</button>
+<button class="btn" onclick="timerReset()">Reset</button>
+</div>
 </header>
 
-<main>
-    <div class="paper">
-        <div id="editor" contenteditable="true" spellcheck="false"></div>
-    </div>
-</main>
+<div class="editorWrap">
+<div class="card">
+<div id="editor" contenteditable="true">Pega aquí tu bosquejo. Si incluyes “BUENA NOTICIA” y luego presionas Formatear, se organiza automáticamente.</div>
+</div>
+</div>
 
-<div id="toast" class="toast">Guardado</div>
+<footer>
+Libreta de Bosquejos · Guardado automático activado
+</footer>
 
 <script>
 const editor = document.getElementById("editor");
-const HTML_KEY = "libreta_final_v1";
-const TIMER_KEY = "libreta_timer_final_v1";
-const TIMER_RUNNING_KEY = "libreta_timer_running_final_v1";
+const STORAGE_KEY = "libreta_bosquejo_html_v2";
+const TIMER_KEY = "libreta_timer_seconds_v2";
+const TIMER_RUN_KEY = "libreta_timer_running_v2";
 
-/* --- Guardado y UI --- */
-let saveTimeout;
-function showToast(msg) {
-    const t = document.getElementById('toast');
-    t.textContent = msg;
-    t.classList.add('show');
-    setTimeout(() => t.classList.remove('show'), 2000);
+/* ---------- Guardado ---------- */
+let saveTimer = null;
+
+function manualSave(){
+localStorage.setItem(STORAGE_KEY, editor.innerHTML);
 }
 
-function scheduleAutoSave() {
-    if(saveTimeout) clearTimeout(saveTimeout);
-    saveTimeout = setTimeout(() => {
-        localStorage.setItem(HTML_KEY, editor.innerHTML);
-        showToast("Guardado");
-    }, 1000);
+function scheduleAutoSave(){
+if(saveTimer) clearTimeout(saveTimer);
+saveTimer = setTimeout(()=>localStorage.setItem(STORAGE_KEY, editor.innerHTML), 250);
 }
+
 editor.addEventListener("input", scheduleAutoSave);
 
-/* --- Comandos --- */
-function cmd(c) { document.execCommand(c,false,null); editor.focus(); scheduleAutoSave(); }
-
-function wrapClass(cls) {
-    const sel = window.getSelection();
-    if(!sel.rangeCount) return;
-    const range = sel.getRangeAt(0);
-    if(range.collapsed) { showToast("Selecciona el texto"); return; }
-    const w = document.createElement("span");
-    w.className = cls;
-    try { range.surroundContents(w); scheduleAutoSave(); } catch(e){}
-}
-
-/* --- Auto Format (Colores Correctos) --- */
-function escape(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
-function isBullet(l){ return /^[-•]\s+/.test(l); }
-
-function autoFormat() {
-    const raw = editor.innerText || "";
-    if(!raw.trim()) return showToast("Vacío");
-    
-    const lines = raw.split("\n").map(l=>l.trim()).filter(l=>l);
-    let out = [];
-    
-    // Clases CSS correspondientes a los colores definidos en :root
-    const styleTitle = 'titulo';   // Marrón
-    const styleNews = 'buena-noticia'; // Oliva
-    const stylePoint = 'punto';    // Naranja
-    const styleVerse = 'versiculo'; // Rojo
-
-    let i = 0;
-    while(i < lines.length){
-        const l = lines[i];
-        const safe = escape(l);
-        
-        if(i===0) { out.push(`<div class="${styleTitle}">${safe}</div>`); i++; continue; }
-        
-        if(/^BUENA NOTICIA/i.test(l)) { out.push(`<div class="${styleNews}">BUENA NOTICIA</div>`); i++; continue; }
-        
-        if(/^(I|II|III|IV|V|VI)\.\s/.test(l) || /^\d+\.\s/.test(l)) { out.push(`<div class="${stylePoint}">${safe}</div>`); i++; continue; }
-        
-        if(/^“/.test(l) && /”$/.test(l)) { out.push(`<div class="${styleVerse}">${safe}</div>`); i++; continue; }
-        
-        if(/^👉/.test(l)) { out.push(`<div class="recuadro">${escape(l.replace(/^👉/,''))}</div>`); i++; continue; }
-        
-        if(isBullet(l)) {
-            let items = [];
-            while(i < lines.length && isBullet(lines[i])) { items.push(lines[i].replace(/^[-•]\s+/,'')); i++; }
-            out.push("<ul>");
-            items.forEach(it => out.push(`<li>${escape(it)}</li>`));
-            out.push("</ul>");
-            continue;
-        }
-        
-        out.push(`<p>${safe}</p>`);
-        i++;
-    }
-    editor.innerHTML = out.join("");
-    localStorage.setItem(HTML_KEY, editor.innerHTML);
-    showToast("Formateado");
-}
-
-/* --- Timer --- */
-let sec = parseInt(localStorage.getItem(TIMER_KEY)||"0");
-let run = localStorage.getItem(TIMER_RUNNING_KEY)==="1";
-let id = null;
-const elT = document.getElementById('timer');
-const elIcon = document.querySelector('#timer-btn svg');
-
-function renderT(){
-    const m = Math.floor(sec/60).toString().padStart(2,'0');
-    const s = (sec%60).toString().padStart(2,'0');
-    elT.textContent = `${m}:${s}`;
-}
-function timerToggle(){
-    run=!run; localStorage.setItem(TIMER_RUNNING_KEY, run?"1":"0");
-    if(run){ id=setInterval(()=>{sec++; localStorage.setItem(TIMER_KEY, sec); renderT();}, 1000); 
-        elIcon.innerHTML = '<rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect>'; 
-    } else { clearInterval(id); 
-        elIcon.innerHTML = '<polygon points="5 3 19 12 5 21 5 3"></polygon>'; 
-    }
-}
-function confirmClear(){ if(confirm("¿Borrar todo?")){ localStorage.removeItem(HTML_KEY); editor.innerHTML=""; showToast("Borrado"); } }
-
 window.onload = ()=>{
-    const s = localStorage.getItem(HTML_KEY);
-    if(s) editor.innerHTML = s;
-    renderT();
-    if(run) timerToggle();
+const saved = localStorage.getItem(STORAGE_KEY);
+if(saved) editor.innerHTML = saved;
+renderTimer();
+if(running) interval = setInterval(tick, 1000);
 };
+
+function clearAll(){
+localStorage.removeItem(STORAGE_KEY);
+editor.innerHTML = "";
+}
+
+/* ---------- Edición ---------- */
+function cmd(c){
+document.execCommand(c,false,null);
+scheduleAutoSave();
+}
+
+function wrapClass(cl){
+let sel = window.getSelection();
+if(!sel.rangeCount) return;
+let span = document.createElement("span");
+span.className = cl;
+span.appendChild(sel.getRangeAt(0).extractContents());
+sel.getRangeAt(0).insertNode(span);
+scheduleAutoSave();
+}
+
+function unwrapClass(cl){
+let sel = window.getSelection();
+if(!sel.rangeCount) return;
+let node = sel.anchorNode;
+if(node.nodeType === 3) node = node.parentNode;
+while(node && node !== editor && !(node.classList && node.classList.contains(cl))){
+node = node.parentNode;
+}
+if(!node || node === editor) return;
+let parent = node.parentNode;
+while(node.firstChild) parent.insertBefore(node.firstChild, node);
+parent.removeChild(node);
+scheduleAutoSave();
+}
+
+/* ---------- Autoformateo (más robusto para versículos rojos) ---------- */
+function esc(s){
+return s.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
+}
+
+function isVerseLine(line){
+const t = line.trim();
+if(!t) return false;
+// líneas entre comillas tipográficas o comillas normales
+if(t.startsWith("“") || t.startsWith("\"") || t.startsWith("«")) return true;
+if(t.includes("“") || t.includes("”")) return true;
+return false;
+}
+
+function isCitationLine(line){
+const t = line.trim();
+if(/^📖\s*/.test(t)) return true;
+// Heurística: contiene capítulo:verso o solo capítulo:verso
+if(/\b\d+\s*:\s*\d+\b/.test(t)) return true;
+return false;
+}
+
+function isRomanHeading(line){
+return /^(I|II|III|IV|V|VI|VII|VIII|IX|X)\.\s/.test(line.trim());
+}
+
+function isNumericHeading(line){
+return /^\d+\.\s+/.test(line.trim());
+}
+
+function isBulletLine(line){
+return /^[-•→]\s+/.test(line.trim());
+}
+
+function stripBullet(line){
+return line.trim().replace(/^[-•→]\s+/,"");
+}
+
+function autoFormat(){
+const raw = editor.innerText || "";
+const lines = raw.split("\n").map(l=>l.trim()).filter(l=>l.length>0);
+
+let out = [];
+let i = 0;
+let buenaMode = false;
+
+function flushList(items){
+if(items.length===0) return;
+out.push("<ul>");
+for(const it of items) out.push(`<li>${esc(it)}</li>`);
+out.push("</ul>");
+}
+
+while(i < lines.length){
+const line = lines[i];
+const t = line.trim();
+
+if(/^BUENA NOTICIA$/i.test(t) || /^BUENA NOTICIA:$/i.test(t)){
+out.push(`<div class="buena-noticia">BUENA NOTICIA</div>`);
+buenaMode = true;
+i++;
+continue;
+}
+
+if(buenaMode){
+if(isVerseLine(t)){
+out.push(`<div class="versiculo">${esc(line)}</div>`);
+i++;
+continue;
+}
+if(isCitationLine(t)){
+out.push(`<div class="cita">${esc(line.replace(/^📖\s*/,""))}</div>`);
+out.push(`<hr class="soft">`);
+buenaMode = false;
+i++;
+continue;
+}
+// Si es una línea rara dentro de BUENA NOTICIA, igual la dejamos normal, pero no apagamos el modo
+out.push(`<div>${esc(line)}</div>`);
+i++;
+continue;
+}
+
+if(i===0){
+out.push(`<div class="titulo">${esc(line)}</div>`);
+i++;
+continue;
+}
+
+if(/^📖\s*/.test(t)){
+out.push(`<div class="cita">${esc(line.replace(/^📖\s*/,""))}</div>`);
+i++;
+continue;
+}
+
+if(isVerseLine(t)){
+out.push(`<div class="versiculo">${esc(line)}</div>`);
+i++;
+continue;
+}
+
+if(isRomanHeading(t) || isNumericHeading(t)){
+out.push(`<div class="punto">${esc(line)}</div>`);
+i++;
+continue;
+}
+
+if(/^👉\s*/.test(t)){
+out.push(`<div class="recuadro">${esc(t.replace(/^👉\s*/,""))}</div>`);
+i++;
+continue;
+}
+
+if(isBulletLine(t)){
+let items = [];
+while(i < lines.length && isBulletLine(lines[i])){
+items.push(stripBullet(lines[i]));
+i++;
+}
+flushList(items);
+continue;
+}
+
+if(/:\s*$/.test(t) && t.length < 44){
+out.push(`<div class="punto">${esc(line)}</div>`);
+i++;
+continue;
+}
+
+out.push(`<div>${esc(line)}</div>`);
+i++;
+}
+
+editor.innerHTML = out.join("\n");
+manualSave();
+}
+
+/* ---------- Cronómetro ---------- */
+let seconds = parseInt(localStorage.getItem(TIMER_KEY) || "0", 10);
+let running = (localStorage.getItem(TIMER_RUN_KEY) || "0") === "1";
+let interval = null;
+
+function renderTimer(){
+let m = Math.floor(seconds/60);
+let s = seconds%60;
+document.getElementById("timer").textContent =
+(m<10?"0"+m:m)+":"+(s<10?"0"+s:s);
+}
+
+function tick(){
+seconds++;
+localStorage.setItem(TIMER_KEY, String(seconds));
+renderTimer();
+}
+
+function timerStart(){
+if(running) return;
+running = true;
+localStorage.setItem(TIMER_RUN_KEY, "1");
+interval = setInterval(tick, 1000);
+}
+
+function timerPause(){
+running = false;
+localStorage.setItem(TIMER_RUN_KEY, "0");
+if(interval) clearInterval(interval);
+interval = null;
+}
+
+function timerReset(){
+timerPause();
+seconds = 0;
+localStorage.setItem(TIMER_KEY, "0");
+renderTimer();
+}
+
+renderTimer();
 </script>
+
 </body>
 </html>
